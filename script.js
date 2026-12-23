@@ -79,7 +79,7 @@ analyzeBtn.addEventListener("click", async function () {
     try {
         // Step 1: Analyze URL
         const response = await fetch(
-            "http://localhost:3001/api/analyze",
+            "https://video-downloader-hub.vercel.app/api/analyze",
             {
                 method: "POST",
                 headers: {
@@ -109,8 +109,7 @@ analyzeBtn.addEventListener("click", async function () {
             showMessage("Getting video information...", "loading");
 
             const metadataResponse = await fetch(
-                `http://localhost:3001/api/metadata?url=${encodeURIComponent(data.videoUrl)}`
-            );
+`https://video-downloader-hub.vercel.app/api/metadata?url=${encodeURIComponent(data.videoUrl)}`            );
 
             const metadata = await metadataResponse.json();
 
