@@ -1,5 +1,6 @@
 const videoUrl = document.getElementById("videoUrl");
 const analyzeBtn = document.getElementById("analyzeBtn");
+const downloadBtn = document.getElementById("downloadBtn");
 const message = document.getElementById("message");
 
 const videoResult = document.getElementById("videoResult");
@@ -10,7 +11,12 @@ const resultStatus = document.getElementById("resultStatus");
 const resultTitle = document.getElementById("resultTitle");
 const resultAuthor = document.getElementById("resultAuthor");
 const resultThumbnail = document.getElementById("resultThumbnail");
-
+function isDirectMp4Url(url) {
+    return (
+        url.protocol === "https:" &&
+        url.pathname.toLowerCase().endsWith(".mp4")
+    );
+}
 // Detect supported platform
 function detectPlatform(url) {
     const hostname = url.hostname.toLowerCase();
@@ -60,7 +66,29 @@ function resetVideoInfo() {
     resultThumbnail.src = "";
     resultThumbnail.hidden = true;
 }
+// Check direct MP4 URL
+function checkDirectMp4Url(urlValue) {
+    try {
+        const url = new URL(urlValue);
 
+        const isAllowedSource =
+            url.protocol === "https:" &&
+            url.hostname === "samplelib.com" &&
+            url.pathname === "/lib/preview/mp4/sample-5s.mp4";
+
+        downloadBtn.disabled = !isAllowedSource;
+
+        return isAllowedSource;
+
+    } catch {
+        downloadBtn.disabled = true;
+        return false;
+    }
+}
+// Check the test MP4 link
+videoUrl.addEventListener("change", function () {
+    checkDirectMp4Url(videoUrl.value.trim());
+});
 // Analyze video
 analyzeBtn.addEventListener("click", async function () {
     const urlValue = videoUrl.value.trim();
@@ -72,6 +100,28 @@ analyzeBtn.addEventListener("click", async function () {
         showMessage("Please enter a video URL.", "error");
         return;
     }
+    // Handle authorized direct MP4 test link
+if (checkDirectMp4Url(urlValue)) {
+    const mp4Url = new URL(urlValue);
+
+    resultPlatform.textContent = "Direct MP4";
+    resultUrl.href = mp4Url.href;
+    resultUrl.textContent = "Open video";
+    resultStatus.textContent = "Direct MP4 link recognized";
+    resultTitle.textContent = "MP4 Test Video";
+    resultAuthor.textContent = "Samplelib";
+
+    downloadBtn.disabled = false;
+
+    downloadBtn.onclick = function () {
+        window.open(mp4Url.href, "_blank");
+    };
+
+    videoResult.hidden = false;
+
+    showMessage("MP4 test video is ready!", "success");
+    return;
+}
 
     analyzeBtn.disabled = true;
     analyzeBtn.textContent = "Analyzing...";
@@ -148,6 +198,8 @@ analyzeBtn.addEventListener("click", async function () {
 // Hide result when URL changes
 videoUrl.addEventListener("input", function () {
     videoResult.hidden = true;
+    downloadBtn.disabled = true;
+downloadBtn.onclick = null;
     resetVideoInfo();
 
     message.textContent = "Supports authorized video sources.";

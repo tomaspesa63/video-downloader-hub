@@ -5,16 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Video Downloader Hub - Download videos you own or are authorized to download.">
     <title>Video Downloader Hub</title>
-
     <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
     <header class="header">
         <div class="container">
             <a href="#" class="logo">
-                <span class="logo-icon">▶</span>
+                <span class="logo-icon">▶️</span>
                 VideoHub
             </a>
 
@@ -24,9 +22,7 @@
                 <a href="#about">About</a>
             </nav>
 
-            <button class="theme-btn" id="themeBtn">
-                ☾
-            </button>
+            <button class="theme-btn" id="themeBtn">☾</button>
         </div>
     </header>
 
@@ -62,67 +58,54 @@
                 <p class="helper-text" id="message">
                     Supports authorized video sources.
                 </p>
+
                 <div class="video-result" id="videoResult" hidden>
+                    <div class="result-details">
 
-<div class="result-details">
+                        <div class="result-item">
+                            <span>Platform</span>
+                            <strong id="resultPlatform">-</strong>
+                        </div>
 
-    <div class="result-item">
-        <span>Platform</span>
-        <strong id="resultPlatform">-</strong>
-    </div>
+                        <div class="result-item">
+                            <span>Video URL</span>
+                            <a id="resultUrl" href="#" target="_blank"
+                               rel="noopener noreferrer">Open link</a>
+                        </div>
 
-    <div class="result-item">
-        <span>Video URL</span>
-        <a id="resultUrl" href="#" target="_blank"
-           rel="noopener noreferrer">Open link</a>
-    </div>
+                        <div class="result-item">
+                            <span>Status</span>
+                            <strong id="resultStatus">Awaiting verification</strong>
+                        </div>
 
-    <div class="result-item">
-        <span>Status</span>
-        <strong id="resultStatus">Awaiting verification</strong>
-    </div>
+                        <div class="result-item">
+                            <span>Video Title</span>
+                            <strong id="resultTitle">-</strong>
+                        </div>
 
-    <div class="result-item">
-        <span>Video Title</span>
-        <strong id="resultTitle">-</strong>
-    </div>
-
-    <div class="result-item">
-        <span>Author</span>
-        <strong id="resultAuthor">-</strong>
-    </div>
-
-    <div class="result-thumbnail">
-        <img id="resultThumbnail" src="" alt="Video thumbnail" hidden>
-    </div>
-
+                        <div class="result-item">
+                            <span>Author</span>
+                            <strong id="resultAuthor">-</strong>
+                        </div>
+                        <div class="download-action">
+    <button id="downloadBtn" disabled>
+        Download MP4
+    </button>
+    <p>Available for authorized direct MP4 links only.</p>
 </div>
 
-    <div class="result-details">
-        <div class="result-item">
-            <span>Platform</span>
-            <strong id="resultPlatform">-</strong>
-        </div>
+                        <div class="result-thumbnail">
+                            <img id="resultThumbnail" src="" alt="Video thumbnail" hidden>
+                        </div>
 
-        <div class="result-item">
-            <span>Video URL</span>
-            <a id="resultUrl" href="#" target="_blank"
-               rel="noopener noreferrer">Open link</a>
-        </div>
-
-        <div class="result-item">
-            <span>Status</span>
-            <strong id="resultStatus">Awaiting verification</strong>
-        </div>
-    </div>
-
-</div>
+                    </div>
+                </div>
 
             </div>
 
             <div class="hero-visual">
                 <div class="video-card">
-                    <div class="play-icon">▶</div>
+                    <div class="play-icon">▶️</div>
                     <h3>VideoHub</h3>
                     <p>Your video workspace</p>
                     <div class="video-line"></div>
@@ -159,7 +142,7 @@
     </main>
 
     <footer id="about">
-        <p>© 2026 VideoHub. Built with HTML, CSS & JavaScript.</p>
+        <p>©️ 2026 VideoHub. Built with HTML, CSS & JavaScript.</p>
     </footer>
 
     <script src="script.js"></script>

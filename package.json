@@ -1,12 +1,17 @@
 {
   "name": "video-downloader-hub",
   "version": "1.0.0",
-  "description": "",
-  "main": "script.js",
+  "description": "Video analysis and authorized video download platform",
+  "main": "server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node server.js",
+    "dev": "node --watch server.js"
   },
-  "keywords": [],
+  "keywords": [
+    "video",
+    "downloader",
+    "video-analysis"
+  ],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
